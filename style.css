@@ -1,0 +1,138 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1e1e2f, #0f0c1b);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.game-container {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+}
+
+h1 {
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: 2px;
+    background: linear-gradient(45deg, #ff7b00, #ffae00);
+    -webkit-text-fill-color: transparent;
+}
+
+/* Score Board */
+.score-board {
+    display: flex;
+    justify-content: space-around;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+}
+
+.score span {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #00f2fe;
+}
+
+.score p {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #aaa;
+}
+
+/* Arena & Hands */
+.arena {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 2rem 0;
+}
+
+.hand-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hand {
+    font-size: 5rem;
+    transition: transform 0.1s ease;
+}
+
+.player-hand {
+    transform: scaleX(-1); /* Flips the player's emoji to face right */
+}
+
+/* Animation Classes triggered via JavaScript */
+.shakePlayer {
+    animation: shakePlayerHand 0.5s ease 3;
+}
+
+.shakeComputer {
+    animation: shakeComputerHand 0.5s ease 3;
+}
+
+/* Buttons */
+.winner-text {
+    font-size: 1.5rem;
+    height: 2rem;
+    margin-bottom: 2rem;
+    color: #e0e0e0;
+}
+
+.buttons-container {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.choice-btn {
+    background: linear-gradient(135deg, #4f46e5, #3b82f6);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+}
+
+.choice-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+}
+
+.choice-btn:active {
+    transform: translateY(-1px);
+}
+
+/* Animations */
+@keyframes shakePlayerHand {
+    0%, 100% { transform: scaleX(-1) translateY(0) rotate(0deg); }
+    50% { transform: scaleX(-1) translateY(-20px) rotate(-15deg); }
+}
+
+@keyframes shakeComputerHand {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(15deg); }
+}
